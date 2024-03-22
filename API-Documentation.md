@@ -14,6 +14,9 @@ communication_tools: Tools or platforms used for communication in the collaborat
 Validates the size limitations of task_assignment and communication_tools.
 Inserts a new collaboration entry into the database.
 Responds with a success message if the collaboration is created successfully or an error message if any error occurs.
+![Screenshot 2024-03-16 065254](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/0890e123-23c5-4829-ae5e-16b83aa59346)
+![Screenshot 2024-03-16 065447](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/efb3e2bd-3280-41aa-bbd1-dc1d5bd525bb)
+
 
 
 2)deleteCollaboration:
@@ -49,6 +52,7 @@ collaborationId: The ID of the collaboration entry to be updated.
 *)Request Body:
 task_assignment: Updated details of task assignments for the collaboration.
 communication_tools: Updated tools or platforms used for communication in the collaboration.
+![Screenshot 2024-03-18 205703](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/98148fde-4392-4c2d-a6fc-a78f62478331)
 
 *)Functionality:
 Updates the task_assignment and communication_tools fields of the collaboration entry corresponding to the provided collaborationId in the database.
