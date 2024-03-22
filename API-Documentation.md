@@ -33,6 +33,8 @@ Responds with a success message if the collaboration is deleted successfully or 
 *)Purpose: This endpoint retrieves details of a specific collaboration entry from the database.
 *)Request Parameter:
 collaborationId: The ID of the collaboration entry to be retrieved.
+![Screenshot 2024-03-18 202329](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/8175088f-0e4f-479f-bb72-53a19423fab9)
+
 
 *)Functionality:
 Fetches the collaboration entry corresponding to the provided collaborationId from the database.
