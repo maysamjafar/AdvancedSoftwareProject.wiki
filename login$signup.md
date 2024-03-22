@@ -1,13 +1,14 @@
-# Express MySQL Authentication API
+# Express MySQL Authentication and User Registration API
 
 ## Introduction
-This wiki document provides an overview of a simple Express.js API for user authentication using a MySQL database.
+This wiki document provides an overview of an Express.js API for user authentication using a MySQL database. Additionally, it includes functionality for user registration and sending a welcome email upon successful registration.
 
 ## Dependencies
 - **Express**: A Node.js web application framework used for creating server-side applications.
 - **Body-parser**: Middleware used for parsing incoming request bodies.
 - **MySQL**: A Node.js driver for MySQL database, used for interacting with the MySQL database.
 - **Bcrypt**: A library used for hashing passwords.
+- **Nodemailer**: A module for sending emails from Node.js applications.
 
 ## Usage
 1. **Sign-in Endpoint**: This endpoint authenticates users.
@@ -21,13 +22,31 @@ This wiki document provides an overview of a simple Express.js API for user auth
      - `400 Bad Request`: Invalid username or password
      - `500 Internal Server Error`: Error querying MySQL
 
+2. **Sign-up Endpoint**: This endpoint registers new users and sends a welcome email upon successful registration.
+   - **URL**: `/signup`
+   - **Method**: `POST`
+   - **Request Body**:
+     - `username`: Username of the user
+     - `email`: Email address of the user
+     - `password`: Password of the user
+     - `craft_skills`: Skills related to crafts
+     - `craft_interests`: Interests related to crafts
+   - **Response**:
+     - `200 OK`: Sign up successful
+     - `400 Bad Request`: Username already exists
+     - `500 Internal Server Error`: Error inserting into MySQL or sending email
+
 ## Code Explanation
-- Import required dependencies: Express, body-parser, MySQL, bcrypt.
+- Import required dependencies: Express, body-parser, MySQL, bcrypt, and nodemailer.
 - Create an Express router.
 - Configure body-parser to parse URL-encoded and JSON request bodies.
 - Create a MySQL connection using the provided credentials.
-- Implement a sign-in endpoint that queries the MySQL database to verify the username and password.
-- If the username and password match, return a success message. Otherwise, return an error message.
+- Create a Nodemailer transporter for sending emails.
+- Implement a sign-in endpoint to authenticate users.
+- Implement a sign-up endpoint to register new users and send a welcome email.
+- Hash the user's password before storing it in the database.
+- Check if the username already exists before inserting a new user into the database.
+- Send a welcome email to the user upon successful registration.
 
 ## Example
 ```javascript
@@ -36,6 +55,7 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const mysql = require('mysql');
 const bcrypt = require('bcrypt');
+const nodemailer = require('nodemailer');
 
 // Create an Express router
 const router = express.Router();
@@ -50,6 +70,18 @@ const connection = mysql.createConnection({
   database: 'advance'
 });
 
+// Create Nodemailer transporter
+const transporter = nodemailer.createTransport({
+  service: "Gmail",
+  host: "smtp.gmail.com",
+  port: 465,
+  secure: true,
+  auth: {
+    user: "ruahuwari@gmail.com",
+    pass: "wumndvgkltfmjkdd",
+  },
+});
+
 connection.connect(err => {
   if (err) {
     console.error('Error connecting to MySQL:', err);
@@ -58,22 +90,51 @@ connection.connect(err => {
   console.log('Connected to MySQL');
 });
 
-// Sign-in endpoint
-router.post('/', async (req, res) => {
-  const { username, password } = req.body;
+// Sign-up endpoint
+router.post('/signup', async (req, res) => {
+  const { username, email, password, craft_skills, craft_interests } = req.body;
 
-  // Check if username exists in the database
-  connection.query('SELECT * FROM user_profile WHERE username = ? AND password=?', [username,password], async (err, results) => {
+  // Hash the password
+  const hashedPassword = await bcrypt.hash(password, 10);
+
+  // Check if username already exists
+  connection.query('SELECT * FROM user_profile WHERE username = ?', [username], async (err, results) => {
     if (err) {
       console.error('Error querying MySQL:', err);
       return res.status(500).json({ message: 'Internal server error' });
     }
 
-    if (results.length === 0) {
-      return res.status(400).json({ message: 'Invalid username or password1' });
+    if (results.length > 0) {
+      return res.status(400).json({ message: 'Username already exists' });
     }
-    // If both username and password are correct, sign in successful
-    res.json({ message: 'Sign in successful' });
+
+    // Insert new user into the database
+    connection.query(
+      'INSERT INTO user_profile (username, email, password, craft_skills, craft_interests, created_at, updated_at) VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)',
+      [username, email, hashedPassword, craft_skills, craft_interests],
+      (err, results) => {
+        if (err) {
+          console.error('Error inserting into MySQL:', err);
+          return res.status(500).json({ message: 'Internal server error' });
+        }
+        // Send welcome email to the user
+        transporter.sendMail({
+          from: 'maysam.jafar@2001@gmail.com',
+          to: email,
+          subject: 'Welcome to Our Application',
+          text: `Hello ${username},\n\nWelcome to our application! You have successfully signed up.\n\nRegards,\nThe Team`
+        }, (error, info) => {
+          if (error) {
+            console.error('Error sending email:', error);
+            // Handle error
+          } else {
+            console.log('Email sent:', info.response);
+            // Handle success
+          }
+        });
+        res.json({ message: 'Sign up successful' });
+      }
+    );
   });
 });
 
