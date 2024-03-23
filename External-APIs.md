@@ -31,13 +31,19 @@ whatsappclient.on("message", async (msg) => {
 })
 module.exports = whatsappclient
 
-Sending Messages
+
+
+
+
+
+
+# Sending Messages
 Messages can be sent via the `/message` endpoint using a POST request. The whatsappclient.sendMessage() function is utilized for sending messages.
 router.post("/", (req, res) => {
   whatsappclient.sendMessage(req.body.phoneNumber, req.body.message);
   res.send();
 })
-Router Configuration
+# Router Configuration
 The integration is configured within the main application router. The `/message` endpoint is used to send messages via WhatsApp.
 
 const express = require('express');
