@@ -58,3 +58,137 @@ communication_tools: Updated tools or platforms used for communication in the co
 Updates the task_assignment and communication_tools fields of the collaboration entry corresponding to the provided collaborationId in the database.
 Responds with a success message if the collaboration is updated successfully, an error message if the collaboration is not found, or any error occurs.
 
+
+
+
+## Endpoints
+
+### Craft Projects
+
+#### 1. Retrieve All Craft Projects
+
+- **Endpoint:** `GET /craft-projects`
+- **Description:** Retrieves a list of all ongoing craft projects.
+- **Request Parameters:** None
+- **Response:** 
+  - `200 OK` on success with an array of craft project objects.
+  - `500 Internal Server Error` if there's an issue with the server.
+
+#### 2. Retrieve a Craft Project by ID
+
+- **Endpoint:** `GET /craft-projects/:id`
+- **Description:** Retrieves a specific craft project by its ID.
+- **Request Parameters:** 
+  - `id`: ID of the craft project to retrieve.
+- **Response:** 
+  - `200 OK` on success with the craft project object.
+  - `400 Bad Request` if the provided ID is invalid.
+  - `500 Internal Server Error` if there's an issue with the server.
+
+#### 3. Add a Craft Project
+
+- **Endpoint:** `POST /craft-projects`
+- **Description:** Adds a new craft project.
+- **Request Body:** 
+  - `title`: Title of the project.
+  - `description`: Description of the project.
+  - `difficulty_level`: Difficulty level of the project.
+  - `materials`: Materials required for the project.
+  - `group_size`: Size of the group required for the project.
+- **Response:** 
+  - `200 OK` on success with a success message.
+  - `500 Internal Server Error` if there's an issue with the server.
+
+#### 4. Delete a Craft Project
+
+- **Endpoint:** `DELETE /craft-projects/:id`
+- **Description:** Deletes a craft project by its ID.
+- **Request Parameters:** 
+  - `id`: ID of the craft project to delete.
+- **Response:** 
+  - `200 OK` on success with a success message.
+  - `400 Bad Request` if the provided ID is invalid.
+  - `500 Internal Server Error` if there's an issue with the server.
+
+#### 5. Update a Craft Project
+
+- **Endpoint:** `PATCH /craft-projects/:id`
+- **Description:** Updates a craft project by its ID.
+- **Request Parameters:** 
+  - `id`: ID of the craft project to update.
+- **Request Body:** 
+  - `title`: Updated title of the project.
+  - `description`: Updated description of the project.
+  - `difficulty_level`: Updated difficulty level of the project.
+  - `materials`: Updated materials required for the project.
+  - `group_size`: Updated size of the group required for the project.
+- **Response:** 
+  - `200 OK` on success with a success message.
+  - `400 Bad Request` if the provided ID is invalid.
+  - `500 Internal Server Error` if there's an issue with the server.
+
+### Finished Projects
+
+#### 1. Retrieve All Finished Projects
+
+- **Endpoint:** `GET /finished-projects`
+- **Description:** Retrieves a list of all finished craft projects.
+- **Request Parameters:** None
+- **Response:** 
+  - `200 OK` on success with an array of finished project objects.
+  - `500 Internal Server Error` if there's an issue with the server.
+
+#### 2. Retrieve a Finished Project by ID
+
+- **Endpoint:** `GET /finished-projects/:id`
+- **Description:** Retrieves a specific finished project by its ID.
+- **Request Parameters:** 
+  - `id`: ID of the finished project to retrieve.
+- **Response:** 
+  - `200 OK` on success with the finished project object.
+  - `400 Bad Request` if the provided ID is invalid.
+  - `500 Internal Server Error` if there's an issue with the server.
+
+#### 3. Add a Finished Project
+
+- **Endpoint:** `POST /finished-projects`
+- **Description:** Adds a new finished project.
+- **Request Body:** 
+  - `project_id`: ID of the project.
+  - `user_id`: ID of the user who finished the project.
+  - `image_url`: URL of the project image.
+  - `description`: Description of the finished project.
+- **Response:** 
+  - `200 OK` on success with a success message.
+  - `500 Internal Server Error` if there's an issue with the server.
+
+#### 4. Delete a Finished Project
+
+- **Endpoint:** `DELETE /finished-projects/:id`
+- **Description:** Deletes a finished project by its ID.
+- **Request Parameters:** 
+  - `id`: ID of the finished project to delete.
+- **Response:** 
+  - `200 OK` on success with a success message.
+  - `400 Bad Request` if the provided ID is invalid.
+  - `500 Internal Server Error` if there's an issue with the server.
+
+#### 5. Update a Finished Project
+
+- **Endpoint:** `PATCH /finished-projects/:id`
+- **Description:** Updates a finished project by its ID.
+- **Request Parameters:** 
+  - `id`: ID of the finished project to update.
+- **Request Body:** 
+  - `project_id`: Updated ID of the project.
+  - `user_id`: Updated ID of the user who finished the project.
+  - `image_url`: Updated URL of the project image.
+  - `description`: Updated description of the finished project.
+- **Response:** 
+  - `200 OK` on success with a success message.
+  - `400 Bad Request` if the provided ID is invalid.
+  - `500 Internal Server Error` if there's an issue with the server.
+
+## Error Handling
+
+In case of errors, appropriate HTTP status codes and error messages are returned to the client to indicate the nature of the problem.
