@@ -19,6 +19,8 @@ This wiki document provides an overview of an Express.js API for user authentica
      - `password`: Password of the user
    - **Response**:
      - `200 OK`: Sign in successful
+![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/47d174d1-0fe0-4b01-a348-519711657b43)
+
      - `400 Bad Request`: Invalid username or password
 ![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/a2921097-924c-4c27-a75b-9c07c9040db3)
      - `500 Internal Server Error`: Error querying MySQL
@@ -41,7 +43,6 @@ This wiki document provides an overview of an Express.js API for user authentica
 ![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/16db6d16-a6e1-43fb-ace9-9fe3169d90c0)
 
      - `500 Internal Server Error`: Error inserting into MySQL or sending email
-![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/a2921097-924c-4c27-a75b-9c07c9040db3)
 
 ## Code Explanation
 - Import required dependencies: Express, body-parser, MySQL, bcrypt, and nodemailer.
