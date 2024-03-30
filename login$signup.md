@@ -20,7 +20,9 @@ This wiki document provides an overview of an Express.js API for user authentica
    - **Response**:
      - `200 OK`: Sign in successful
      - `400 Bad Request`: Invalid username or password
+![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/a2921097-924c-4c27-a75b-9c07c9040db3)
      - `500 Internal Server Error`: Error querying MySQL
+![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/fef0f026-92d7-45b4-9d22-33dcaf4e5972)
 
 2. **Sign-up Endpoint**: This endpoint registers new users and sends a welcome email upon successful registration.
    - **URL**: `/signup`
@@ -33,7 +35,11 @@ This wiki document provides an overview of an Express.js API for user authentica
      - `craft_interests`: Interests related to crafts
    - **Response**:
      - `200 OK`: Sign up successful
+![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/f04f4ac5-4559-4fdc-99ce-581e06ff348b)
+
      - `400 Bad Request`: Username already exists
+![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/16db6d16-a6e1-43fb-ace9-9fe3169d90c0)
+
      - `500 Internal Server Error`: Error inserting into MySQL or sending email
 ![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/a2921097-924c-4c27-a75b-9c07c9040db3)
 
