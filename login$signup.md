@@ -19,12 +19,10 @@ This wiki document provides an overview of an Express.js API for user authentica
      - `password`: Password of the user
    - **Response**:
      - `200 OK`: Sign in successful
-![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/47d174d1-0fe0-4b01-a348-519711657b43)
-
+![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/798c424f-9d76-44eb-9091-4b6a5c954dcc)
      - `400 Bad Request`: Invalid username or password
 ![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/a2921097-924c-4c27-a75b-9c07c9040db3)
      - `500 Internal Server Error`: Error querying MySQL
-![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/fef0f026-92d7-45b4-9d22-33dcaf4e5972)
 
 2. **Sign-up Endpoint**: This endpoint registers new users and sends a welcome email upon successful registration.
    - **URL**: `/signup`
