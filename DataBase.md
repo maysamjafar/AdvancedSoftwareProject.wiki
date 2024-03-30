@@ -56,3 +56,4 @@ This wiki document provides an overview of the database schema for a craft proje
   - `share_date`: TIMESTAMP
 - **Description**: Stores information about finished craft projects, including project descriptions, images, and sharing timestamps.
 
+![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/b2e004df-9a3b-409a-bf1c-ceac91cf118f)
