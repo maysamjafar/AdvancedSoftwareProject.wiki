@@ -7,6 +7,7 @@ The integration with WhatsApp messaging allows users to send and receive message
 
 This document describes the code implementation of a sign-up endpoint in a Node.js application using Express.js, Nodemailer, bcrypt, and MySQL.
 The sign-up endpoint allows new users to register for an account in the application. Upon successful registration, the user's information is stored in a MySQL database, and a welcome email is sent using Nodemailer.
+![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/f751d13f-0202-40bb-af77-6b8ded8453b2)
 
 ## Implementation Details
 
@@ -76,7 +77,6 @@ This document describes the code implementation of a sign-up endpoint in a Node.
 ## Overview
 
 The sign-up endpoint allows new users to register for an account in the application. Upon successful registration, the user's information is stored in a MySQL database, and a welcome email is sent using Nodemailer.
-![image](https://github.com/maysamjafar/AdvancedSoftwareProject/assets/109274766/f751d13f-0202-40bb-af77-6b8ded8453b2)
 
 ## Code Implementation
 
