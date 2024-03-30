@@ -3,6 +3,10 @@
 ## Overview
 
 The integration with WhatsApp messaging allows users to send and receive messages via WhatsApp using the application. This feature leverages the WhatsApp Web API for communication.
+# Sign-Up Endpoint Documentation
+
+This document describes the code implementation of a sign-up endpoint in a Node.js application using Express.js, Nodemailer, bcrypt, and MySQL.
+The sign-up endpoint allows new users to register for an account in the application. Upon successful registration, the user's information is stored in a MySQL database, and a welcome email is sent using Nodemailer.
 
 ## Implementation Details
 
