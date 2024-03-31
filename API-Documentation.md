@@ -188,6 +188,69 @@ Responds with a success message if the collaboration is updated successfully, an
   - `200 OK` on success with a success message.
   - `400 Bad Request` if the provided ID is invalid.
   - `500 Internal Server Error` if there's an issue with the server.
+## Resource Sharing API Documentation
+## Overview
+The Resource Sharing API allows users to perform CRUD (Create, Read, Update, Delete) operations on resources stored in a MySQL database. This API provides endpoints for creating, reading, updating, and deleting resources.
+
+Endpoints
+1. Create a Resource
+URL: /resources
+Method: POST
+Description: Create a new resource entry.
+Request Body:
+user_id (string): User ID of the resource owner.
+material_name (string): Name of the material.
+quantity (integer): Quantity of the material.
+availability_status (string): Availability status of the resource.
+Success Response:
+Code: 201 Created
+Content: "Resource inserted successfully"
+Error Response:
+Code: 500 Internal Server Error
+Content: "Error inserting resource"
+2. Read a Resource
+URL: /resources/:resource_id
+Method: GET
+Description: Retrieve details of a specific resource.
+URL Parameters:
+resource_id (string): Identifier of the resource to retrieve.
+Success Response:
+Code: 200 OK
+Content: JSON object containing resource details.
+Error Responses:
+Code: 404 Not Found
+Content: "Resource not found"
+Code: 500 Internal Server Error
+Content: "Error retrieving resource"
+3. Update a Resource
+URL: /resources/:resource_id
+Method: PUT
+Description: Update details of a specific resource.
+URL Parameters:
+resource_id (string): Identifier of the resource to update.
+Request Body:
+user_id (string): Updated user ID of the resource owner.
+material_name (string): Updated name of the material.
+quantity (integer): Updated quantity of the material.
+availability_status (string): Updated availability status of the resource.
+Success Response:
+Code: 200 OK
+Content: "Resource updated successfully"
+Error Response:
+Code: 500 Internal Server Error
+Content: "Error updating resource"
+4. Delete a Resource
+URL: /resources/:resource_id
+Method: DELETE
+Description: Delete a specific resource.
+URL Parameters:
+resource_id (string): Identifier of the resource to delete.
+Success Response:
+Code: 200 OK
+Content: "Resource deleted successfully"
+Error Response:
+Code: 500 Internal Server Error
+Content: "Error deleting resource"
 
 ## Error Handling
 
